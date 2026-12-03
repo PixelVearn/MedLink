@@ -1,0 +1,4 @@
+{% extends 'base.html' %}{% block title %}New consultation{% endblock %}
+{% block content %}<div class="card formbox"><h1>New online consultation</h1>
+<p class="banner emergency small">Chest pain, difficulty breathing, severe bleeding, stroke signs? Do not wait for an online answer - call emergency services now.</p>
+<form method="post">{% csrf_token %}{{ form.as_p }}<button class="btn">Send to doctors</button></form></div>{% endblock %}

@@ -1,0 +1,16 @@
+{% extends 'base.html' %}{% block title %}Dashboard{% endblock %}
+{% block content %}
+<div class="row"><h1>Hello, {{ user.first_name|default:user.username }}</h1><a class="btn" href="{% url 'consultation_create' %}">+ New consultation</a></div>
+{% for c in alerts %}
+  {% if c.recommendation == 'emergency' or c.recommendation == 'in_person' %}
+  <div class="banner {{ c.recommendation }}">{{ c.get_recommendation_display }} - <a href="{% url 'consultation_detail' c.pk %}">{{ c.title }}</a></div>
+  {% endif %}
+{% endfor %}
+<div class="grid">
+  <div class="stat"><b>{{ total }}</b><span>Total consultations</span></div>
+  <div class="stat"><b>{{ waiting }}</b><span>Waiting for a doctor</span></div>
+  <div class="stat"><b>{{ in_progress }}</b><span>Doctor reviewing</span></div>
+  <div class="stat"><b>{{ answered }}</b><span>Answered</span></div>
+</div>
+<div class="card"><h2>Recent consultations</h2>{% include 'consultations/_table.html' with items=recent %}</div>
+{% endblock %}

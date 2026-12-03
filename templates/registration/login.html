@@ -1,0 +1,4 @@
+{% extends 'base.html' %}{% block title %}Log in{% endblock %}
+{% block content %}<div class="card formbox"><h1>Log in</h1>
+<form method="post">{% csrf_token %}{{ form.as_p }}<button class="btn">Log in</button></form>
+<p class="small muted" style="margin-top:1rem">No account? <a href="{% url 'signup_patient' %}">Sign up as patient</a> · <a href="{% url 'signup_doctor' %}">Sign up as doctor</a></p></div>{% endblock %}

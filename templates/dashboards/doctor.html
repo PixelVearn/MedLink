@@ -1,0 +1,15 @@
+{% extends 'base.html' %}{% block title %}Doctor dashboard{% endblock %}
+{% block content %}
+<div class="row"><h1>{{ user.display_name }}</h1><a class="btn" href="{% url 'pool' %}">Browse open requests</a></div>
+<div class="grid">
+  <div class="stat"><b>{{ pending_count }}</b><span>Requests waiting ({{ pending_my_specialty }} in your specialty)</span></div>
+  <div class="stat"><b>{{ to_answer }}</b><span>Accepted, to answer</span></div>
+  <div class="stat"><b>{{ answered_count }}</b><span>Answered by you</span></div>
+  <div class="stat"><b>{{ in_person_count }}</b><span>Referred to in-person care</span></div>
+</div>
+<div class="grid two">
+  <div class="card"><h2>Most urgent open requests</h2>{% include 'consultations/_table.html' with items=urgent show_patient=True %}</div>
+  <div class="card"><h2>Waiting for your answer</h2>{% include 'consultations/_table.html' with items=active show_patient=True %}</div>
+</div>
+<div class="card"><h2>Recently answered</h2>{% include 'consultations/_table.html' with items=recent_done show_patient=True %}</div>
+{% endblock %}

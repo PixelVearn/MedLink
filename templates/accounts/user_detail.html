@@ -1,0 +1,8 @@
+{% extends 'base.html' %}{% block title %}{{ u.display_name }}{% endblock %}
+{% block content %}<h1>{{ u.display_name }} <span class="badge">{{ u.get_role_display }}</span></h1>
+<div class="card"><dl class="kv">
+<dt>Username</dt><dd>{{ u.username }}</dd><dt>Email</dt><dd>{{ u.email }}</dd><dt>Phone</dt><dd>{{ u.phone|default:"-" }}</dd>
+<dt>City</dt><dd>{{ u.city|default:"-" }}</dd><dt>Joined</dt><dd>{{ u.date_joined|date:"d M Y" }}</dd><dt>Active</dt><dd>{{ u.is_active|yesno:"Yes,No" }}</dd>
+{% if u.is_doctor %}<dt>Specialty</dt><dd>{{ u.doctor_profile.get_specialty_display }}</dd><dt>License</dt><dd>{{ u.doctor_profile.license_number|default:"-" }}</dd>
+<dt>Experience</dt><dd>{{ u.doctor_profile.years_experience }} years</dd>{% endif %}</dl></div>
+<div class="card"><h2>Consultations</h2>{% include 'consultations/_table.html' with items=consultations show_patient=True show_doctor=True %}</div>{% endblock %}

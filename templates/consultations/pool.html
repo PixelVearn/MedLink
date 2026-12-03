@@ -1,0 +1,18 @@
+{% extends 'base.html' %}{% block title %}Open requests{% endblock %}
+{% block content %}
+<h1>Open requests</h1><p class="muted">Severe cases and the longest waiting come first.</p>
+<form class="filters" method="get"><select name="specialty"><option value="">All specialties</option>
+{% for v, l in specialties %}<option value="{{ v }}" {% if v == specialty %}selected{% endif %}>{{ l }}</option>{% endfor %}</select><button class="btn ghost">Filter</button></form>
+<div class="card">
+{% for c in page.object_list %}
+  <div class="row" style="padding:.7rem 0;border-bottom:1px solid var(--line)">
+    <div><a href="{% url 'consultation_detail' c.pk %}"><b>{{ c.title }}</b></a>
+      <span class="badge {{ c.severity }}">{{ c.get_severity_display }}</span>
+      <span class="badge">{{ c.get_specialty_display }}</span>
+      <div class="small muted">{{ c.symptoms|truncatechars:140 }}</div>
+      <div class="small muted">{{ c.patient.display_name }} · {{ c.created_at|timesince }} ago</div></div>
+    <form method="post" action="{% url 'accept' c.pk %}">{% csrf_token %}<button class="btn sm">Accept</button></form>
+  </div>
+{% empty %}<p class="muted">No open requests right now.</p>{% endfor %}
+{% include 'consultations/_pager.html' %}</div>
+{% endblock %}

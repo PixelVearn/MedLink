@@ -1,0 +1,39 @@
+{% load static %}<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{% block title %}MedLink{% endblock %} - MedLink</title>
+<link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+<body>
+<nav class="nav"><div class="in">
+  <a class="brand" href="{% url 'home' %}">+ MedLink</a>
+  <div class="links">
+  {% if user.is_authenticated %}
+    <a href="{% url 'dashboard' %}">Dashboard</a>
+    {% if user.is_patient %}
+      <a href="{% url 'consultation_create' %}">New consultation</a>
+      <a href="{% url 'consultation_list' %}">My consultations</a>
+    {% elif user.is_doctor %}
+      <a href="{% url 'pool' %}">Open requests</a>
+      <a href="{% url 'consultation_list' %}">My consultations</a>
+    {% elif user.is_platform_admin %}
+      <a href="{% url 'consultation_list' %}">Consultations</a>
+      <a href="{% url 'user_list' %}">Users</a>
+    {% endif %}
+  {% endif %}
+  </div>
+  {% if user.is_authenticated %}
+    <a href="{% url 'profile' %}">{{ user.display_name }}</a>
+    <form method="post" action="{% url 'logout' %}">{% csrf_token %}<button class="btn ghost sm">Log out</button></form>
+  {% else %}
+    <a href="{% url 'login' %}">Log in</a>
+    <a class="btn sm" href="{% url 'signup_patient' %}">Sign up</a>
+  {% endif %}
+</div></nav>
+<main class="wrap">
+  {% if messages %}<ul class="msgs">{% for m in messages %}<li class="{{ m.tags }}">{{ m }}</li>{% endfor %}</ul>{% endif %}
+  {% block content %}{% endblock %}
+</main>
+<p class="disclaimer">MedLink online consultations do not replace emergency care. In an emergency, call your local emergency number.</p>
+</body></html>

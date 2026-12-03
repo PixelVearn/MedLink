@@ -1,0 +1,23 @@
+{% extends 'base.html' %}{% block title %}Admin dashboard{% endblock %}
+{% block content %}
+<h1>Platform overview</h1>
+<div class="grid">
+  <div class="stat"><b>{{ patients }}</b><span>Patients</span></div>
+  <div class="stat"><b>{{ doctors }}</b><span>Doctors</span></div>
+  <div class="stat"><b>{{ total }}</b><span>Consultations ({{ week }} this week)</span></div>
+  <div class="stat {% if pending_urgent %}alert{% endif %}"><b>{{ pending_urgent }}</b><span>Severe requests still unanswered</span></div>
+  <div class="stat"><b>{% if avg_wait_minutes is None %}-{% else %}{{ avg_wait_minutes }} min{% endif %}</b><span>Avg. wait before a doctor accepts</span></div>
+  <div class="stat"><b>{{ referred_pct }}%</b><span>Referred to in-person care ({{ referred }})</span></div>
+</div>
+<div class="grid two">
+  <div class="card"><h2>Consultations by status</h2>
+    <table>{% for label, n in statuses %}<tr><td>{{ label }}</td><td style="text-align:right"><b>{{ n }}</b></td></tr>{% endfor %}</table></div>
+  <div class="card"><h2>Most active doctors</h2>
+    <table><tr><th>Doctor</th><th>Handled</th><th>Answered</th></tr>
+    {% for d in doctor_stats %}<tr><td><a href="{% url 'user_detail' d.pk %}">{{ d.display_name }}</a></td><td>{{ d.handled }}</td><td>{{ d.answered }}</td></tr>
+    {% empty %}<tr><td colspan="3" class="muted">No doctors yet.</td></tr>{% endfor %}</table></div>
+</div>
+<div class="card"><div class="row"><h2>Latest activity</h2><a href="{% url 'consultation_list' %}">View all</a></div>
+  {% include 'consultations/_table.html' with items=recent show_patient=True show_doctor=True %}</div>
+<p class="muted small">Administrators have read-only access. Medical decisions are made by doctors only.</p>
+{% endblock %}

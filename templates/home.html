@@ -1,0 +1,15 @@
+{% extends 'base.html' %}
+{% block content %}
+<section class="hero">
+  <h1>See a doctor online, from home.</h1>
+  <p>Describe your symptoms, a doctor accepts your request and answers you, and tells you if you need to be seen in person.</p>
+  <a class="btn" href="{% url 'signup_patient' %}">I'm a patient</a>
+  <a class="btn ghost" href="{% url 'signup_doctor' %}">I'm a doctor</a>
+  <p class="small" style="margin-top:1rem">Already registered? <a href="{% url 'login' %}">Log in</a></p>
+</section>
+<div class="grid two">
+  <div class="card"><h2>1. Describe</h2><p class="muted">Tell us what you feel, since when and how severe it is.</p></div>
+  <div class="card"><h2>2. A doctor answers</h2><p class="muted">A doctor accepts your request, replies, and you can ask follow-up questions.</p></div>
+  <div class="card"><h2>3. Know your next step</h2><p class="muted">If your condition needs it, the doctor tells you to book a real consultation or go to the emergency room.</p></div>
+</div>
+{% endblock %}

@@ -1,0 +1,14 @@
+{% extends 'base.html' %}{% block title %}My profile{% endblock %}
+{% block content %}
+<h1>My profile <span class="badge">{{ user.get_role_display }}</span></h1>
+<form method="post" class="grid two" style="align-items:start">{% csrf_token %}
+  <div class="card"><h2>Personal information</h2>
+    <p class="muted small">Username: <b>{{ user.username }}</b></p>{{ user_form.as_p }}</div>
+  {% if profile_form %}<div class="card">
+    <h2>{% if user.is_doctor %}Professional information{% else %}Medical file{% endif %}</h2>
+    {{ profile_form.as_p }}
+    {% if user.is_patient %}<p class="small muted">Only you, the doctor handling your consultation, and the platform administrator can see this.</p>{% endif %}
+  </div>{% endif %}
+  <div><button class="btn">Save changes</button></div>
+</form>
+{% endblock %}

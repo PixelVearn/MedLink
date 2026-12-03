@@ -1,0 +1,12 @@
+{% extends 'base.html' %}{% block title %}Users{% endblock %}
+{% block content %}<h1>Users</h1>
+<form class="filters" method="get"><input name="q" value="{{ q }}" placeholder="Name, username, email">
+<select name="role"><option value="">All roles</option><option value="patient" {% if role == 'patient' %}selected{% endif %}>Patients</option><option value="doctor" {% if role == 'doctor' %}selected{% endif %}>Doctors</option></select>
+<button class="btn ghost">Filter</button></form>
+<div class="card"><div class="table-wrap"><table>
+<tr><th>Name</th><th>Role</th><th>Email</th><th>Joined</th><th>Requests</th><th>Handled</th></tr>
+{% for u in page.object_list %}<tr><td><a href="{% url 'user_detail' u.pk %}">{{ u.display_name }}</a><div class="small muted">@{{ u.username }}</div></td>
+<td><span class="badge">{{ u.get_role_display }}</span>{% if u.doctor_profile %}<div class="small muted">{{ u.doctor_profile.get_specialty_display }}</div>{% endif %}</td>
+<td>{{ u.email }}</td><td class="small muted">{{ u.date_joined|date:"d M Y" }}</td><td>{{ u.n_requests }}</td><td>{{ u.n_handled }}</td></tr>
+{% empty %}<tr><td colspan="6" class="muted">No users found.</td></tr>{% endfor %}</table></div>
+{% include 'consultations/_pager.html' %}</div>{% endblock %}

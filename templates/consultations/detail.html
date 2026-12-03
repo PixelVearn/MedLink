@@ -1,0 +1,49 @@
+{% extends 'base.html' %}{% block title %}Consultation #{{ c.pk }}{% endblock %}
+{% block content %}
+<div class="row"><h1>{{ c.title }}</h1>
+  <div><span class="badge {{ c.severity }}">{{ c.get_severity_display }}</span> <span class="badge {{ c.status }}">{{ c.get_status_display }}</span></div></div>
+
+{% if c.recommendation %}
+<div class="banner {{ c.recommendation }}">
+  {% if c.recommendation == 'emergency' %}URGENT: {% elif c.recommendation == 'in_person' %}Doctor's recommendation: {% else %}Doctor's recommendation: {% endif %}{{ c.get_recommendation_display }}.
+</div>{% endif %}
+
+<div class="grid two" style="align-items:start">
+<div>
+  <div class="card"><h2>Request</h2>
+    <dl class="kv">
+      <dt>Patient</dt><dd>{{ c.patient.display_name }}{% if c.patient.date_of_birth %} · born {{ c.patient.date_of_birth|date:"d M Y" }}{% endif %}</dd>
+      <dt>Specialty</dt><dd>{{ c.get_specialty_display }}</dd>
+      <dt>Since</dt><dd>{{ c.duration|default:"-" }}</dd>
+      <dt>Sent</dt><dd>{{ c.created_at|date:"d M Y H:i" }}</dd>
+      <dt>Doctor</dt><dd>{{ c.doctor.display_name|default:"Not assigned yet" }}{% if c.doctor.doctor_profile %} · {{ c.doctor.doctor_profile.get_specialty_display }}{% endif %}</dd>
+    </dl><hr style="border:0;border-top:1px solid var(--line);margin:1rem 0">
+    <p class="pre">{{ c.symptoms }}</p>
+  </div>
+  {% if patient_file %}<div class="card"><h2>Patient's medical file</h2><dl class="kv">
+    <dt>Blood type</dt><dd>{{ patient_file.blood_type|default:"-" }}</dd>
+    <dt>Allergies</dt><dd>{{ patient_file.allergies|default:"-" }}</dd>
+    <dt>Chronic conditions</dt><dd>{{ patient_file.chronic_conditions|default:"-" }}</dd></dl></div>{% endif %}
+  {% if can_accept %}<div class="card"><h2>Take this consultation</h2>
+    <p class="muted small">Once accepted, it is assigned to you and other doctors can no longer take it.</p>
+    <form method="post" action="{% url 'accept' c.pk %}">{% csrf_token %}<button class="btn">Accept consultation</button></form></div>{% endif %}
+</div>
+
+<div>
+  {% if c.response %}<div class="card"><h2>Doctor's answer</h2><p class="pre">{{ c.response }}</p>
+    <p class="small muted">Answered {{ c.answered_at|date:"d M Y H:i" }}</p></div>
+  {% elif c.status == 'pending' and user.is_patient %}<div class="card"><p class="muted">Your request is waiting for a doctor to accept it. You will see the answer here.</p></div>{% endif %}
+
+  {% if can_respond %}<div class="card"><h2>{% if c.response %}Update your answer{% else %}Write your answer{% endif %}</h2>
+    <form method="post" action="{% url 'respond' c.pk %}">{% csrf_token %}{{ response_form.as_p }}<button class="btn">Send answer</button></form></div>{% endif %}
+
+  {% if c.chat_enabled or messages_list %}<div class="card chat"><h2>Conversation</h2>
+    {% for m in messages_list %}<div class="m {% if m.sender_id == user.id %}me{% endif %}"><small>{{ m.sender.display_name }} · {{ m.created_at|date:"d M H:i" }}</small><p>{{ m.body }}</p></div>
+    {% empty %}<p class="muted small">No messages yet.</p>{% endfor %}
+    {% if can_chat %}<form method="post" action="{% url 'post_message' c.pk %}">{% csrf_token %}{{ message_form.as_p }}<button class="btn sm">Send</button></form>{% endif %}
+  </div>{% endif %}
+
+  {% if can_close %}<form method="post" action="{% url 'close' c.pk %}">{% csrf_token %}<button class="btn ghost">Mark as resolved &amp; close</button></form>{% endif %}
+  {% if readonly_admin %}<p class="muted small">Read-only view (administrator).</p>{% endif %}
+</div></div>
+{% endblock %}
