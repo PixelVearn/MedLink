@@ -1,3 +1,4 @@
-{% extends 'base.html' %}
-{% block content %}<div class="card formbox"><h1>Access denied</h1>
-<p>You don't have permission to view this page.</p><a class="btn" href="{% url 'home' %}">Back to my dashboard</a></div>{% endblock %}
+{% extends 'base.html' %}{% block title %}Access denied{% endblock %}
+{% block content %}<div class="text-center py-5"><i class="bi bi-shield-lock display-1 text-danger"></i>
+<h1 class="mt-3">Access denied</h1><p class="text-secondary">You don't have permission to view this page.</p>
+<a class="btn btn-primary" href="{% url 'home' %}">Back to my dashboard</a></div>{% endblock %}

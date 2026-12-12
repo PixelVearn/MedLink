@@ -1,4 +1,11 @@
 {% extends 'base.html' %}{% load static %}{% block title %}Log in{% endblock %}
-{% block content %}<div class="card formbox"><img class="authlogo" src="{% static 'img/medcalc.png' %}" alt="MedCalc"><h1>Log in</h1>
-<form method="post">{% csrf_token %}{{ form.as_p }}<button class="btn">Log in</button></form>
-<p class="small muted" style="margin-top:1rem">No account? <a href="{% url 'signup_patient' %}">Sign up as patient</a> · <a href="{% url 'signup_doctor' %}">Sign up as doctor</a></p></div>{% endblock %}
+{% block content %}
+<div class="row justify-content-center"><div class="col-md-7 col-lg-5">
+<div class="card"><div class="card-body p-4 p-md-5">
+  <img class="authlogo" src="{% static 'img/medcalc.png' %}" alt="MedCalc">
+  <h3 class="text-center mb-4">Log in to MedLink</h3>
+  <form method="post">{% csrf_token %}{% include 'includes/_form.html' %}
+    <button class="btn btn-primary w-100 mt-4 py-2">Log in</button></form>
+  <p class="small text-secondary text-center mt-4 mb-0">No account? <a href="{% url 'signup_patient' %}">Patient sign up</a> · <a href="{% url 'signup_doctor' %}">Doctor sign up</a></p>
+</div></div></div></div>
+{% endblock %}

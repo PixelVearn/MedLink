@@ -1,23 +1,24 @@
 {% extends 'base.html' %}{% block title %}Admin dashboard{% endblock %}
 {% block content %}
-<h1>Platform overview</h1>
-<div class="grid">
-  <div class="stat"><b>{{ patients }}</b><span>Patients</span></div>
-  <div class="stat"><b>{{ doctors }}</b><span>Doctors</span></div>
-  <div class="stat"><b>{{ total }}</b><span>Consultations ({{ week }} this week)</span></div>
-  <div class="stat {% if pending_urgent %}alert{% endif %}"><b>{{ pending_urgent }}</b><span>Severe requests still unanswered</span></div>
-  <div class="stat"><b>{% if avg_wait_minutes is None %}-{% else %}{{ avg_wait_minutes }} min{% endif %}</b><span>Avg. wait before a doctor accepts</span></div>
-  <div class="stat"><b>{{ referred_pct }}%</b><span>Referred to in-person care ({{ referred }})</span></div>
+<div class="mb-4"><h1 class="h3 mb-0">Platform overview</h1><div class="text-secondary">Read-only monitoring of MedLink activity.</div></div>
+<div class="row g-3 mb-4">
+  {% include 'includes/_stat.html' with icon='bi-people' value=patients label='Patients' color='primary' %}
+  {% include 'includes/_stat.html' with icon='bi-heart-pulse' value=doctors label='Doctors' color='success' %}
+  {% include 'includes/_stat.html' with icon='bi-journal-medical' value=total label='Consultations' color='info' %}
+  {% include 'includes/_stat.html' with icon='bi-calendar-week' value=week label='New this week' color='secondary' %}
+  {% include 'includes/_stat.html' with icon='bi-exclamation-octagon' value=pending_urgent label='Severe requests unanswered' color='danger' %}
+  {% include 'includes/_stat.html' with icon='bi-stopwatch' value=avg_wait_minutes|default_if_none:'-' label='Avg. wait (minutes) before a doctor accepts' color='warning' %}
+  {% include 'includes/_stat.html' with icon='bi-hospital' value=referred label='Referred to in-person care' color='danger' %}
+  {% include 'includes/_stat.html' with icon='bi-percent' value=referred_pct label='% of answered cases referred' color='info' %}
 </div>
-<div class="grid two">
-  <div class="card"><h2>Consultations by status</h2>
-    <table>{% for label, n in statuses %}<tr><td>{{ label }}</td><td style="text-align:right"><b>{{ n }}</b></td></tr>{% endfor %}</table></div>
-  <div class="card"><h2>Most active doctors</h2>
-    <table><tr><th>Doctor</th><th>Handled</th><th>Answered</th></tr>
-    {% for d in doctor_stats %}<tr><td><a href="{% url 'user_detail' d.pk %}">{{ d.display_name }}</a></td><td>{{ d.handled }}</td><td>{{ d.answered }}</td></tr>
-    {% empty %}<tr><td colspan="3" class="muted">No doctors yet.</td></tr>{% endfor %}</table></div>
+<div class="row g-4 mb-4">
+  <div class="col-lg-5"><div class="card h-100"><div class="card-header">Consultations by status</div><div class="card-body">
+    {% for label, n in statuses %}<div class="d-flex justify-content-between border-bottom py-2"><span>{{ label }}</span><b>{{ n }}</b></div>{% endfor %}</div></div></div>
+  <div class="col-lg-7"><div class="card h-100"><div class="card-header">Most active doctors</div>
+    <div class="table-responsive"><table class="table table-hover align-middle mb-0"><thead><tr><th>Doctor</th><th>Handled</th><th>Answered</th></tr></thead><tbody>
+    {% for d in doctor_stats %}<tr><td><a class="fw-semibold text-decoration-none" href="{% url 'user_detail' d.pk %}">{{ d.display_name }}</a></td><td>{{ d.handled }}</td><td>{{ d.answered }}</td></tr>
+    {% empty %}<tr><td colspan="3" class="text-center text-secondary py-4">No doctors yet.</td></tr>{% endfor %}</tbody></table></div></div></div>
 </div>
-<div class="card"><div class="row"><h2>Latest activity</h2><a href="{% url 'consultation_list' %}">View all</a></div>
-  {% include 'consultations/_table.html' with items=recent show_patient=True show_doctor=True %}</div>
-<p class="muted small">Administrators have read-only access. Medical decisions are made by doctors only.</p>
+<div class="card"><div class="card-header d-flex justify-content-between"><span>Latest activity</span><a class="small fw-normal" href="{% url 'consultation_list' %}">View all</a></div>
+{% include 'consultations/_table.html' with items=recent show_patient=True show_doctor=True %}</div>
 {% endblock %}

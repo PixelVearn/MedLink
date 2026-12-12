@@ -1,16 +1,19 @@
 {% extends 'base.html' %}{% block title %}Dashboard{% endblock %}
 {% block content %}
-<div class="row"><h1>Hello, {{ user.first_name|default:user.username }}</h1><a class="btn" href="{% url 'consultation_create' %}">+ New consultation</a></div>
-{% for c in alerts %}
-  {% if c.recommendation == 'emergency' or c.recommendation == 'in_person' %}
-  <div class="banner {{ c.recommendation }}">{{ c.get_recommendation_display }} - <a href="{% url 'consultation_detail' c.pk %}">{{ c.title }}</a></div>
-  {% endif %}
-{% endfor %}
-<div class="grid">
-  <div class="stat"><b>{{ total }}</b><span>Total consultations</span></div>
-  <div class="stat"><b>{{ waiting }}</b><span>Waiting for a doctor</span></div>
-  <div class="stat"><b>{{ in_progress }}</b><span>Doctor reviewing</span></div>
-  <div class="stat"><b>{{ answered }}</b><span>Answered</span></div>
+<div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-4">
+  <div><h1 class="h3 mb-0">Hello, {{ user.first_name|default:user.username }} 👋</h1><div class="text-secondary">Here is the status of your consultations.</div></div>
+  <a class="btn btn-primary" href="{% url 'consultation_create' %}"><i class="bi bi-plus-circle"></i> New consultation</a>
 </div>
-<div class="card"><h2>Recent consultations</h2>{% include 'consultations/_table.html' with items=recent %}</div>
+{% for c in alerts %}{% if c.recommendation == 'emergency' or c.recommendation == 'in_person' %}
+<div class="alert alert-{% if c.recommendation == 'emergency' %}danger{% else %}warning{% endif %} d-flex align-items-center gap-2">
+  <i class="bi bi-exclamation-triangle-fill fs-5"></i><div><b>{{ c.get_recommendation_display }}</b> - <a class="alert-link" href="{% url 'consultation_detail' c.pk %}">{{ c.title }}</a></div></div>
+{% endif %}{% endfor %}
+<div class="row g-3 mb-4">
+  {% include 'includes/_stat.html' with icon='bi-journal-medical' value=total label='Total consultations' color='primary' %}
+  {% include 'includes/_stat.html' with icon='bi-hourglass-split' value=waiting label='Waiting for a doctor' color='warning' %}
+  {% include 'includes/_stat.html' with icon='bi-person-check' value=in_progress label='Doctor reviewing' color='info' %}
+  {% include 'includes/_stat.html' with icon='bi-check2-circle' value=answered label='Answered' color='success' %}
+</div>
+<div class="card"><div class="card-header d-flex justify-content-between"><span>Recent consultations</span><a class="small fw-normal" href="{% url 'consultation_list' %}">View all</a></div>
+{% include 'consultations/_table.html' with items=recent %}</div>
 {% endblock %}

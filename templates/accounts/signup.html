@@ -1,5 +1,12 @@
 {% extends 'base.html' %}{% load static %}{% block title %}Sign up{% endblock %}
-{% block content %}<div class="card formbox"><img class="authlogo" src="{% static 'img/medcalc.png' %}" alt="MedCalc"><h1>{{ title }}</h1>
-<form method="post">{% csrf_token %}{{ form.as_p }}<button class="btn">Create account</button></form>
-<p class="small muted" style="margin-top:1rem">
-{% if 'doctor' in request.path %}Are you a patient? <a href="{% url 'signup_patient' %}">Patient sign up</a>{% else %}Are you a doctor? <a href="{% url 'signup_doctor' %}">Doctor sign up</a>{% endif %}</p></div>{% endblock %}
+{% block content %}
+<div class="row justify-content-center"><div class="col-lg-8">
+<div class="card"><div class="card-body p-4 p-md-5">
+  <img class="authlogo" src="{% static 'img/medcalc.png' %}" alt="MedCalc">
+  <h3 class="text-center mb-4">{{ title }}</h3>
+  <form method="post">{% csrf_token %}{% include 'includes/_form.html' with half=True %}
+    <button class="btn btn-primary w-100 mt-4 py-2">Create account</button></form>
+  <p class="small text-secondary text-center mt-4 mb-0">Already registered? <a href="{% url 'login' %}">Log in</a> ·
+  {% if 'doctor' in request.path %}<a href="{% url 'signup_patient' %}">I'm a patient</a>{% else %}<a href="{% url 'signup_doctor' %}">I'm a doctor</a>{% endif %}</p>
+</div></div></div></div>
+{% endblock %}

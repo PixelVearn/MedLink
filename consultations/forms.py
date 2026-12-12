@@ -21,7 +21,8 @@ class ResponseForm(forms.ModelForm):
     def __init__(self, *a, **kw):
         super().__init__(*a, **kw)
         self.fields['recommendation'].required = True
-        self.fields['recommendation'].choices = Consultation.Recommendation.choices
+        self.fields['recommendation'].choices = [('', 'Select a recommendation...')] + list(Consultation.Recommendation.choices)
+        self.initial['recommendation'] = self.instance.recommendation or ''
         self.fields['response'].required = True
 
 

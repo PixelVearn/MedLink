@@ -1,18 +1,19 @@
 {% extends 'base.html' %}{% block title %}Open requests{% endblock %}
 {% block content %}
-<h1>Open requests</h1><p class="muted">Severe cases and the longest waiting come first.</p>
-<form class="filters" method="get"><select name="specialty"><option value="">All specialties</option>
-{% for v, l in specialties %}<option value="{{ v }}" {% if v == specialty %}selected{% endif %}>{{ l }}</option>{% endfor %}</select><button class="btn ghost">Filter</button></form>
-<div class="card">
+<h1 class="h3 mb-1">Open requests</h1><p class="text-secondary">Severe cases and the longest waiting come first.</p>
+<form class="row g-2 mb-3" method="get"><div class="col-md-4"><select name="specialty" class="form-select"><option value="">All specialties</option>
+{% for v, l in specialties %}<option value="{{ v }}" {% if v == specialty %}selected{% endif %}>{{ l }}</option>{% endfor %}</select></div>
+<div class="col-auto"><button class="btn btn-primary"><i class="bi bi-funnel"></i> Filter</button></div></form>
+<div class="card"><ul class="list-group list-group-flush">
 {% for c in page.object_list %}
-  <div class="row" style="padding:.7rem 0;border-bottom:1px solid var(--line)">
-    <div><a href="{% url 'consultation_detail' c.pk %}"><b>{{ c.title }}</b></a>
-      <span class="badge {{ c.severity }}">{{ c.get_severity_display }}</span>
-      <span class="badge">{{ c.get_specialty_display }}</span>
-      <div class="small muted">{{ c.symptoms|truncatechars:140 }}</div>
-      <div class="small muted">{{ c.patient.display_name }} · {{ c.created_at|timesince }} ago</div></div>
-    <form method="post" action="{% url 'accept' c.pk %}">{% csrf_token %}<button class="btn sm">Accept</button></form>
-  </div>
-{% empty %}<p class="muted">No open requests right now.</p>{% endfor %}
-{% include 'consultations/_pager.html' %}</div>
+  <li class="list-group-item p-3"><div class="d-flex flex-wrap justify-content-between align-items-center gap-3">
+    <div><a class="fw-bold text-decoration-none" href="{% url 'consultation_detail' c.pk %}">{{ c.title }}</a>
+      <span class="badge {{ c.severity }} ms-1">{{ c.get_severity_display }}</span> <span class="badge role">{{ c.get_specialty_display }}</span>
+      <div class="small text-secondary mt-1">{{ c.symptoms|truncatechars:150 }}</div>
+      <div class="small text-secondary"><i class="bi bi-person"></i> {{ c.patient.display_name }} · <i class="bi bi-clock"></i> {{ c.created_at|timesince }} ago</div></div>
+    <form method="post" action="{% url 'accept' c.pk %}">{% csrf_token %}<button class="btn btn-primary btn-sm px-3"><i class="bi bi-check2"></i> Accept</button></form>
+  </div></li>
+{% empty %}<li class="list-group-item text-center text-secondary py-5"><i class="bi bi-inbox fs-1 d-block"></i>No open requests right now.</li>{% endfor %}
+</ul></div>
+{% include 'includes/_pager.html' %}
 {% endblock %}

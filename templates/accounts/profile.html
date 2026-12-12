@@ -1,14 +1,16 @@
 {% extends 'base.html' %}{% block title %}My profile{% endblock %}
 {% block content %}
-<h1>My profile <span class="badge">{{ user.get_role_display }}</span></h1>
-<form method="post" class="grid two" style="align-items:start">{% csrf_token %}
-  <div class="card"><h2>Personal information</h2>
-    <p class="muted small">Username: <b>{{ user.username }}</b></p>{{ user_form.as_p }}</div>
-  {% if profile_form %}<div class="card">
-    <h2>{% if user.is_doctor %}Professional information{% else %}Medical file{% endif %}</h2>
-    {{ profile_form.as_p }}
-    {% if user.is_patient %}<p class="small muted">Only you, the doctor handling your consultation, and the platform administrator can see this.</p>{% endif %}
-  </div>{% endif %}
-  <div><button class="btn">Save changes</button></div>
-</form>
+<div class="d-flex align-items-center gap-3 mb-4">
+  <span class="avatar" style="width:64px;height:64px;font-size:1.4rem">{% if user.first_name %}{{ user.first_name|slice:":1"|upper }}{{ user.last_name|slice:":1"|upper }}{% else %}{{ user.username|slice:":1"|upper }}{% endif %}</span>
+  <div><h1 class="h3 mb-0">{{ user.display_name }}</h1><span class="badge role">{{ user.get_role_display }}</span> <span class="text-secondary small ms-1">@{{ user.username }}</span></div>
+</div>
+<form method="post"><div class="row g-4">{% csrf_token %}
+  <div class="col-lg-{% if profile_form %}6{% else %}8{% endif %}"><div class="card h-100"><div class="card-header"><i class="bi bi-person me-1"></i> Personal information</div>
+    <div class="card-body">{% include 'includes/_form.html' with form=user_form half=True %}</div></div></div>
+  {% if profile_form %}<div class="col-lg-6"><div class="card h-100">
+    <div class="card-header">{% if user.is_doctor %}<i class="bi bi-award me-1"></i> Professional information{% else %}<i class="bi bi-heart-pulse me-1"></i> Medical file{% endif %}</div>
+    <div class="card-body">{% include 'includes/_form.html' with form=profile_form half=True %}
+      {% if user.is_patient %}<p class="small text-secondary mt-3 mb-0"><i class="bi bi-lock"></i> Only you, the doctor handling your consultation, and the platform administrator can see this.</p>{% endif %}</div></div></div>{% endif %}
+  <div class="col-12"><button class="btn btn-primary px-4"><i class="bi bi-check2-circle"></i> Save changes</button></div>
+</div></form>
 {% endblock %}

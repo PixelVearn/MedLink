@@ -4,44 +4,77 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{% block title %}MedLink{% endblock %} - MedLink</title>
 <link rel="icon" type="image/png" href="{% static 'img/favicon.png' %}">
+<link rel="stylesheet" href="{% static 'vendor/bootstrap/bootstrap.min.css' %}">
+<link rel="stylesheet" href="{% static 'vendor/bootstrap-icons/bootstrap-icons.min.css' %}">
 <link rel="stylesheet" href="{% static 'css/style.css' %}">
 </head>
-<body>
-<nav class="nav"><div class="in">
-  <a class="brand" href="{% url 'home' %}"><img src="{% static 'img/medcalc-icon.png' %}" alt="MedCalc"><div><span class="t">MedLink</span><small>by MedCalc</small></div></a>
-  <div class="links">
-  {% if user.is_authenticated %}
-    <a href="{% url 'dashboard' %}">Dashboard</a>
-    {% if user.is_patient %}
-      <a href="{% url 'consultation_create' %}">New consultation</a>
-      <a href="{% url 'consultation_list' %}">My consultations</a>
-    {% elif user.is_doctor %}
-      <a href="{% url 'pool' %}">Open requests</a>
-      <a href="{% url 'consultation_list' %}">My consultations</a>
-    {% elif user.is_platform_admin %}
-      <a href="{% url 'consultation_list' %}">Consultations</a>
-      <a href="{% url 'user_list' %}">Users</a>
-    {% endif %}
-  {% endif %}
+<body class="d-flex flex-column min-vh-100">
+{% with url_name=request.resolver_match.url_name %}
+<nav class="navbar navbar-expand-lg bg-white border-bottom sticky-top medlink-nav">
+  <div class="container">
+    <a class="navbar-brand d-flex align-items-center gap-2" href="{% url 'home' %}">
+      <img src="{% static 'img/medcalc-icon.png' %}" alt="MedCalc" height="42">
+      <span><span class="brand-text">MedLink</span><span class="brand-sub">by MedCalc</span></span>
+    </a>
+    <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav" aria-label="Menu"><span class="navbar-toggler-icon"></span></button>
+    <div class="collapse navbar-collapse" id="mainNav">
+      <ul class="navbar-nav me-auto mb-2 mb-lg-0 ms-lg-3">
+      {% if user.is_authenticated %}
+        <li class="nav-item"><a class="nav-link {% if url_name == 'dashboard' %}active{% endif %}" href="{% url 'dashboard' %}"><i class="bi bi-grid-1x2"></i> Dashboard</a></li>
+        {% if user.is_patient %}
+          <li class="nav-item"><a class="nav-link {% if url_name == 'consultation_create' %}active{% endif %}" href="{% url 'consultation_create' %}"><i class="bi bi-plus-circle"></i> New consultation</a></li>
+          <li class="nav-item"><a class="nav-link {% if url_name == 'consultation_list' %}active{% endif %}" href="{% url 'consultation_list' %}"><i class="bi bi-journal-medical"></i> My consultations</a></li>
+        {% elif user.is_doctor %}
+          <li class="nav-item"><a class="nav-link {% if url_name == 'pool' %}active{% endif %}" href="{% url 'pool' %}"><i class="bi bi-inbox"></i> Open requests</a></li>
+          <li class="nav-item"><a class="nav-link {% if url_name == 'consultation_list' %}active{% endif %}" href="{% url 'consultation_list' %}"><i class="bi bi-journal-medical"></i> My consultations</a></li>
+        {% elif user.is_platform_admin %}
+          <li class="nav-item"><a class="nav-link {% if url_name == 'consultation_list' %}active{% endif %}" href="{% url 'consultation_list' %}"><i class="bi bi-journal-medical"></i> Consultations</a></li>
+          <li class="nav-item"><a class="nav-link {% if url_name == 'user_list' or url_name == 'user_detail' %}active{% endif %}" href="{% url 'user_list' %}"><i class="bi bi-people"></i> Users</a></li>
+        {% endif %}
+      {% endif %}
+      </ul>
+      {% if user.is_authenticated %}
+      <div class="dropdown">
+        <a class="d-flex align-items-center gap-2 text-decoration-none user-toggle" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+          <span class="avatar">{% if user.first_name %}{{ user.first_name|slice:":1"|upper }}{{ user.last_name|slice:":1"|upper }}{% else %}{{ user.username|slice:":1"|upper }}{% endif %}</span>
+          <span class="fw-semibold d-none d-md-inline">{{ user.display_name }}</span>
+        </a>
+        <ul class="dropdown-menu dropdown-menu-end shadow" style="min-width:260px">
+          <li class="px-3 py-2"><div class="fw-bold" style="color:var(--navy)">{{ user.display_name }}</div>
+            <div class="small text-secondary">{{ user.email }}</div><span class="badge role mt-1">{{ user.get_role_display }}</span></li>
+          <li><hr class="dropdown-divider"></li>
+          <li><a class="dropdown-item" href="{% url 'profile' %}"><i class="bi bi-person-circle me-2"></i>My profile</a></li>
+          <li><a class="dropdown-item" href="{% url 'dashboard' %}"><i class="bi bi-grid-1x2 me-2"></i>Dashboard</a></li>
+          <li><hr class="dropdown-divider"></li>
+          <li><form method="post" action="{% url 'logout' %}">{% csrf_token %}<button type="submit" class="dropdown-item text-danger"><i class="bi bi-box-arrow-right me-2"></i>Log out</button></form></li>
+        </ul>
+      </div>
+      {% else %}
+      <div class="d-flex gap-2">
+        <a class="btn btn-outline-primary" href="{% url 'login' %}">Log in</a>
+        <a class="btn btn-primary" href="{% url 'signup_patient' %}">Sign up</a>
+      </div>
+      {% endif %}
+    </div>
   </div>
-  {% if user.is_authenticated %}
-    <a href="{% url 'profile' %}">{{ user.display_name }}</a>
-    <form method="post" action="{% url 'logout' %}">{% csrf_token %}<button class="btn ghost sm">Log out</button></form>
-  {% else %}
-    <a href="{% url 'login' %}">Log in</a>
-    <a class="btn sm" href="{% url 'signup_patient' %}">Sign up</a>
-  {% endif %}
-</div></nav>
-<main class="wrap">
-  {% if messages %}<ul class="msgs">{% for m in messages %}<li class="{{ m.tags }}">{{ m }}</li>{% endfor %}</ul>{% endif %}
+</nav>
+{% endwith %}
+
+<main class="container py-4 flex-grow-1">
+  {% for m in messages %}
+    <div class="alert alert-{% if m.tags == 'error' %}danger{% else %}{{ m.tags|default:'info' }}{% endif %} alert-dismissible fade show" role="alert">{{ m }}<button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button></div>
+  {% endfor %}
   {% block content %}{% endblock %}
 </main>
-<footer class="footer"><div class="in">
-  <div class="logos">
-    <img class="mc" src="{% static 'img/medcalc.png' %}" alt="MedCalc startup">
-    <a href="https://ifest-tunisia.org" target="_blank" rel="noopener"><img class="if" src="{% static 'img/ifest.png' %}" alt="I&#8209;FEST² - ATAST Program"></a>
+
+<footer class="footer">
+  <div class="container py-3 d-flex flex-wrap align-items-center justify-content-between gap-3">
+    <div class="d-flex align-items-center gap-4">
+      <img src="{% static 'img/medcalc.png' %}" alt="MedCalc startup">
+      <a href="https://ifest-tunisia.org" target="_blank" rel="noopener"><img src="{% static 'img/ifest.png' %}" alt="I&#8209;FEST² - ATAST Program"></a>
+    </div>
+    <p class="small text-secondary mb-0" style="max-width:540px"><b style="color:var(--navy)">MedLink</b> is the online consultation platform built by the <b>MedCalc</b> startup for <b>I&#8209;FEST²</b> (ATAST Program).<br>Online consultations do not replace emergency care. In an emergency, call your local emergency number.</p>
   </div>
-  <p><b>MedLink</b> is the online consultation platform built by the <b>MedCalc</b> startup for <b>I&#8209;FEST²</b> (ATAST Program).<br>
-  Online consultations do not replace emergency care. In an emergency, call your local emergency number.</p>
-</div></footer>
+</footer>
+<script src="{% static 'vendor/bootstrap/bootstrap.bundle.min.js' %}"></script>
 </body></html>
