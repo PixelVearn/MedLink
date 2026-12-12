@@ -1,11 +1,15 @@
-{% extends 'base.html' %}
+{% extends 'base.html' %}{% load static %}
 {% block content %}
 <section class="hero">
-  <h1>See a doctor online, from home.</h1>
-  <p>Describe your symptoms, a doctor accepts your request and answers you, and tells you if you need to be seen in person.</p>
-  <a class="btn" href="{% url 'signup_patient' %}">I'm a patient</a>
-  <a class="btn ghost" href="{% url 'signup_doctor' %}">I'm a doctor</a>
-  <p class="small" style="margin-top:1rem">Already registered? <a href="{% url 'login' %}">Log in</a></p>
+  <img class="logo" src="{% static 'img/medcalc.png' %}" alt="MedCalc">
+  <div>
+    <h1>See a doctor online, from wherever you are.</h1>
+    <p>Describe your symptoms, a doctor accepts your request and answers you, and tells you clearly if you need a real in-person consultation.</p>
+    <a class="btn" href="{% url 'signup_patient' %}">I'm a patient</a>
+    <a class="btn ghost" href="{% url 'signup_doctor' %}">I'm a doctor</a>
+    <a class="btn ghost" href="{% url 'login' %}">Log in</a>
+    <div class="event"><img src="{% static 'img/ifest.png' %}" alt="I&#8209;FEST²"><span>Official health platform for <b>I&#8209;FEST²</b> - ATAST Program</span></div>
+  </div>
 </section>
 <div class="grid two">
   <div class="card"><h2>1. Describe</h2><p class="muted">Tell us what you feel, since when and how severe it is.</p></div>

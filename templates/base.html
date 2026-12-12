@@ -3,11 +3,12 @@
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{% block title %}MedLink{% endblock %} - MedLink</title>
+<link rel="icon" type="image/png" href="{% static 'img/favicon.png' %}">
 <link rel="stylesheet" href="{% static 'css/style.css' %}">
 </head>
 <body>
 <nav class="nav"><div class="in">
-  <a class="brand" href="{% url 'home' %}">+ MedLink</a>
+  <a class="brand" href="{% url 'home' %}"><img src="{% static 'img/medcalc-icon.png' %}" alt="MedCalc"><div><span class="t">MedLink</span><small>by MedCalc</small></div></a>
   <div class="links">
   {% if user.is_authenticated %}
     <a href="{% url 'dashboard' %}">Dashboard</a>
@@ -35,5 +36,12 @@
   {% if messages %}<ul class="msgs">{% for m in messages %}<li class="{{ m.tags }}">{{ m }}</li>{% endfor %}</ul>{% endif %}
   {% block content %}{% endblock %}
 </main>
-<p class="disclaimer">MedLink online consultations do not replace emergency care. In an emergency, call your local emergency number.</p>
+<footer class="footer"><div class="in">
+  <div class="logos">
+    <img class="mc" src="{% static 'img/medcalc.png' %}" alt="MedCalc startup">
+    <a href="https://ifest-tunisia.org" target="_blank" rel="noopener"><img class="if" src="{% static 'img/ifest.png' %}" alt="I&#8209;FEST² - ATAST Program"></a>
+  </div>
+  <p><b>MedLink</b> is the online consultation platform built by the <b>MedCalc</b> startup for <b>I&#8209;FEST²</b> (ATAST Program).<br>
+  Online consultations do not replace emergency care. In an emergency, call your local emergency number.</p>
+</div></footer>
 </body></html>
