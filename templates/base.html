@@ -31,6 +31,8 @@
           <li class="nav-item"><a class="nav-link {% if url_name == 'consultation_list' %}active{% endif %}" href="{% url 'consultation_list' %}"><i class="bi bi-journal-medical"></i> Consultations</a></li>
           <li class="nav-item"><a class="nav-link {% if url_name == 'user_list' or url_name == 'user_detail' %}active{% endif %}" href="{% url 'user_list' %}"><i class="bi bi-people"></i> Users</a></li>
         {% endif %}
+      {% else %}
+        <li class="nav-item"><a class="nav-link {% if url_name == 'about' %}active{% endif %}" href="{% url 'about' %}"><i class="bi bi-info-circle"></i> About</a></li>
       {% endif %}
       </ul>
       {% if user.is_authenticated %}
@@ -68,12 +70,12 @@
 </main>
 
 <footer class="footer">
-  <div class="container py-3 d-flex flex-wrap align-items-center justify-content-between gap-3">
-    <div class="d-flex align-items-center gap-4">
-      <img src="{% static 'img/medcalc.png' %}" alt="MedCalc startup">
-      <a href="https://ifest-tunisia.org" target="_blank" rel="noopener"><img src="{% static 'img/ifest.png' %}" alt="I&#8209;FEST² - ATAST Program"></a>
-    </div>
-    <p class="small text-secondary mb-0" style="max-width:540px"><b style="color:var(--navy)">MedLink</b> is the online consultation platform built by the <b>MedCalc</b> startup for <b>I&#8209;FEST²</b> (ATAST Program).<br>Online consultations do not replace emergency care. In an emergency, call your local emergency number.</p>
+  <div class="container py-3 d-flex flex-wrap justify-content-between align-items-center gap-2 small text-secondary">
+    <span>&copy; {% now "Y" %} <b style="color:var(--navy)">MedLink</b> by MedCalc. All rights reserved.</span>
+    <span class="d-flex gap-3">
+      <a class="text-secondary text-decoration-none" href="{% url 'about' %}">About</a>
+      <a class="text-secondary text-decoration-none" href="https://ifest-tunisia.org" target="_blank" rel="noopener">I&#8209;FEST²</a>
+    </span>
   </div>
 </footer>
 <script src="{% static 'vendor/bootstrap/bootstrap.bundle.min.js' %}"></script>

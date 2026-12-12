@@ -1,0 +1,28 @@
+{% extends 'base.html' %}{% load static %}{% block title %}About{% endblock %}
+{% block content %}
+<div class="mb-4"><h1 class="h2 mb-1">About MedLink</h1>
+<p class="text-secondary mb-0">An online medical consultation platform: describe your symptoms, get an answer from a doctor, and know if you need a real in-person visit.</p></div>
+
+<div class="row g-4 mb-4">
+  <div class="col-md-6"><div class="card h-100"><div class="card-body p-4 text-center">
+    <img src="{% static 'img/medcalc.png' %}" alt="MedCalc" style="height:150px" class="mb-3">
+    <h5>Built by MedCalc</h5>
+    <p class="text-secondary mb-0">MedCalc is the startup that designed and developed MedLink.</p></div></div></div>
+  <div class="col-md-6"><div class="card h-100"><div class="card-body p-4 text-center">
+    <img src="{% static 'img/ifest.png' %}" alt="I-FEST² - ATAST Program" style="height:150px" class="mb-3">
+    <h5>Made for I&#8209;FEST²</h5>
+    <p class="text-secondary">I&#8209;FEST², the International Festival of Engineering Science and Technology in Tunisia, is organised by ATAST, the Tunisian Association for the Future of Science and Technology.</p>
+    <a class="btn btn-outline-primary btn-sm" href="https://ifest-tunisia.org" target="_blank" rel="noopener">Visit ifest-tunisia.org <i class="bi bi-box-arrow-up-right"></i></a></div></div></div>
+</div>
+
+<div class="card mb-4"><div class="card-header">Who is it for?</div><div class="card-body"><div class="row g-4">
+  <div class="col-md-4"><h6><i class="bi bi-person-heart text-primary"></i> Patients</h6><p class="text-secondary small mb-0">Send a consultation request, get a doctor's answer, chat for follow-up questions, and see clearly if you must go to a real consultation.</p></div>
+  <div class="col-md-4"><h6><i class="bi bi-heart-pulse text-success"></i> Doctors</h6><p class="text-secondary small mb-0">Browse open requests (severe cases first), accept one, answer the patient and recommend the next step.</p></div>
+  <div class="col-md-4"><h6><i class="bi bi-speedometer2 text-info"></i> Administrators</h6><p class="text-secondary small mb-0">Follow the activity of the platform with a read-only dashboard: users, consultations and statistics.</p></div>
+</div></div></div>
+
+<div class="alert alert-danger d-flex gap-3 mb-4"><i class="bi bi-telephone-fill fs-4"></i>
+<div><b>Important:</b> online consultations do not replace emergency care. In an emergency (chest pain, difficulty breathing, severe bleeding, stroke signs), call your local emergency number immediately.</div></div>
+
+<div class="text-center"><a class="btn btn-primary" href="{% url 'home' %}"><i class="bi bi-house"></i> Back to home</a></div>
+{% endblock %}
